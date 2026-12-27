@@ -1,7 +1,7 @@
 [project]
-name = "ppr-courses-downloader"
+name = "baixador-cursos-ppr"
 version = "1.0.0"
-description = "This project is a complete toolset to download, organize, and search course materials from padrepauloricardo.org with a Web Scraper and a Database Manager"
+description = "Conjunto de ferramentas para baixar, organizar e pesquisar o material dos cursos de padrepauloricardo.org, com um coletor e um gerenciador de banco de dados"
 readme = "README.md"
 requires-python = ">=3.15"
 license = { file = "LICENSE" }
