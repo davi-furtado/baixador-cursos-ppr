@@ -1,4 +1,4 @@
-from coletor import URL_CURSOS, URL_LOGIN, ColetorDeCursos
+from scraper import URL_CURSOS, URL_LOGIN, ColetorDeCursos
 from sys import argv
 
 
@@ -8,7 +8,7 @@ def main() -> None:
         or (len(argv) == 3 and argv[1] == "--curso")
     ):
         print(
-            """-> Use um dos comandos abaixo:\n>>> principal.py --todos-os-cursos\n>>> principal.py --apenas-textos\n>>> principal.py --curso [link do curso]"""
+            """-> Use um dos comandos abaixo:\n>>> main.py --todos-os-cursos\n>>> main.py --apenas-textos\n>>> main.py --curso [link do curso]"""
         )
         return
 

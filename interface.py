@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 import customtkinter as ctk
 
-from coletor import (
+from scraper import (
     URL_CURSOS,
     URL_LOGIN,
     ColetorDeCursos,
