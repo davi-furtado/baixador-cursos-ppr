@@ -7,15 +7,15 @@ scraper) e um gerenciador de banco de dados.
 
 Ele é formado pelos seguintes componentes:
 
-1. **Baixador de linha de comando (`principal.py`):** ponto de entrada para
+1. **Baixador de linha de comando (`main.py`):** ponto de entrada para
    baixar os cursos. Usa a classe do coletor para entrar no site e buscar o
    conteúdo.
 2. **Interface gráfica (`interface.py`):** uma janela (CustomTkinter) para colar
    os links dos cursos, escolher a pasta, acompanhar o progresso e parar o
    download. Pode ser empacotada como um único `.exe` para Windows.
-3. **Coletor (`coletor.py`):** a classe `ColetorDeCursos`. Automatiza o download
+3. **Coletor (`scraper.py`):** a classe `ColetorDeCursos`. Automatiza o download
    dos áudios e dos textos das aulas usando o Selenium.
-4. **Gerenciador de banco de dados (`banco_de_dados.py`):** indexa o conteúdo
+4. **Gerenciador de banco de dados (`database.py`):** indexa o conteúdo
    baixado em um banco SQLite, permitindo a busca textual em todas as aulas.
 
 ## Funcionalidades
@@ -65,7 +65,7 @@ Instale com:
 uv sync
 ```
 
-*Observação: `banco_de_dados.py` usa apenas a biblioteca padrão do Python
+*Observação: `database.py` usa apenas a biblioteca padrão do Python
 (sqlite3, argparse, pathlib).*
 
 Também é preciso ter o Google Chrome instalado, pois o coletor o controla pelo
@@ -122,19 +122,19 @@ O programa é criado em `dist\baixador-cursos-ppr.exe`. O `cookies.json` e o
 
 ## Uso: 1. Baixando o conteúdo
 
-Use o `principal.py` para baixar os cursos no seu computador (a pasta padrão é
+Use o `main.py` para baixar os cursos no seu computador (a pasta padrão é
 `baixados/`).
 
 ### Baixar TODOS os cursos
 
 ```bash
-uv run principal.py --todos-os-cursos
+uv run main.py --todos-os-cursos
 ```
 
 ### Baixar apenas os textos das aulas
 
 ```bash
-uv run principal.py --apenas-textos
+uv run main.py --apenas-textos
 ```
 
 Percorre todos os cursos e salva, em markdown, o texto das aulas que ainda não
@@ -143,7 +143,7 @@ têm um arquivo `.md`. Áudios, PDFs e arquivos já baixados não são alterados
 ### Baixar UM curso
 
 ```bash
-uv run principal.py --curso https://padrepauloricardo.org/cursos/link-do-curso
+uv run main.py --curso https://padrepauloricardo.org/cursos/link-do-curso
 ```
 
 Se o curso já foi baixado (ou só em parte), o programa avisa e pergunta se você
@@ -177,7 +177,7 @@ Quando o download termina, o navegador fica aberto na página de cursos.
 
 ## Uso: 2. Banco de dados e busca
 
-Depois de baixar os cursos, use o `banco_de_dados.py` para indexar o conteúdo e
+Depois de baixar os cursos, use o `database.py` para indexar o conteúdo e
 fazer buscas.
 
 ### Passo 1: importar os cursos baixados
@@ -187,7 +187,7 @@ Varre a pasta de downloads e indexa os textos e os dados dos áudios em
 
 ```bash
 # Supondo que 'baixados' é a sua pasta de cursos
-uv run banco_de_dados.py importar baixados
+uv run database.py importar baixados
 ```
 
 ### Passo 2: buscar um termo
@@ -195,7 +195,7 @@ uv run banco_de_dados.py importar baixados
 Busca uma palavra ou expressão em **todas** as aulas baixadas.
 
 ```bash
-uv run banco_de_dados.py buscar "virtude"
+uv run database.py buscar "virtude"
 ```
 
 *A saída lista as aulas encontradas com o curso, o título, o número de palavras
@@ -204,7 +204,7 @@ e o número de ocorrências.*
 Para limitar a busca a um único curso, informe o ID dele (veja `listar`):
 
 ```bash
-uv run banco_de_dados.py buscar "virtude" --curso 3
+uv run database.py buscar "virtude" --curso 3
 ```
 
 ### Buscar e classificar cursos
@@ -212,19 +212,19 @@ uv run banco_de_dados.py buscar "virtude" --curso 3
 Descubra quais cursos mais tratam de um assunto (ordenados pela frequência).
 
 ```bash
-uv run banco_de_dados.py buscar "tomismo" --cursos
+uv run database.py buscar "tomismo" --cursos
 ```
 
 ### Listar os cursos indexados
 
 ```bash
-uv run banco_de_dados.py listar
+uv run database.py listar
 ```
 
 ### Mostrar as aulas de um curso
 
 ```bash
-uv run banco_de_dados.py mostrar 3
+uv run database.py mostrar 3
 ```
 
 ### Ver as estatísticas do banco
@@ -232,7 +232,7 @@ uv run banco_de_dados.py mostrar 3
 Total de palavras, de aulas e os maiores cursos.
 
 ```bash
-uv run banco_de_dados.py estatisticas
+uv run database.py estatisticas
 ```
 
 ---
@@ -245,7 +245,7 @@ Todas as operações de download, com horários, avisos e erros, são guardadas 
 
 ## Como funciona
 
-1. **Coletor (`principal.py` + `coletor.py`)**:
+1. **Coletor (`main.py` + `scraper.py`)**:
    + Entra no site (usando os cookies salvos quando possível), seleciona o
      primeiro perfil e obtém as URLs dos cursos.
    + Percorre as aulas, baixando os arquivos `.mp3` e extraindo o texto para
@@ -254,7 +254,7 @@ Todas as operações de download, com horários, avisos e erros, são guardadas 
      (ex.: `baixados/link-do-curso/1. Título da aula.md`).
    + Cria um arquivo `.completo` na pasta do curso quando ele termina.
 
-2. **Gerenciador de banco de dados (`banco_de_dados.py`)**:
+2. **Gerenciador de banco de dados (`database.py`)**:
    + **Importação:** lê cada pasta de curso dentro da pasta escolhida.
    + **Indexação:** lê os arquivos `.md` e guarda o conteúdo em uma tabela
      virtual do SQLite (FTS5) para buscas rápidas.
@@ -265,10 +265,10 @@ Todas as operações de download, com horários, avisos e erros, são guardadas 
 
 | Antes | Agora |
 | --- | --- |
-| `main.py --all-courses` | `principal.py --todos-os-cursos` |
-| `main.py --texts-only` | `principal.py --apenas-textos` |
-| `main.py --course LINK` | `principal.py --curso LINK` |
-| `database.py import/list/show/search/stats` | `banco_de_dados.py importar/listar/mostrar/buscar/estatisticas` |
+| `main.py --all-courses` | `main.py --todos-os-cursos` |
+| `main.py --texts-only` | `main.py --apenas-textos` |
+| `main.py --course LINK` | `main.py --curso LINK` |
+| `database.py import/list/show/search/stats` | `database.py importar/listar/mostrar/buscar/estatisticas` |
 
 - A pasta `downloads/`, a pasta escolhida na interface (`settings.json`) e o
   `cookies.json` continuam sendo reconhecidos.
