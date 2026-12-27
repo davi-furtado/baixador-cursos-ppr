@@ -114,7 +114,7 @@ precisa estar instalado.
 ### Gerando o executável
 
 ```bash
-uv run pyinstaller --noconsole --onefile --clean --name baixador-cursos-ppr --icon recursos/icone.ico --collect-all customtkinter --collect-all selenium interface.py
+uv run pyinstaller --noconsole --onefile --clean --name baixador-cursos-ppr --icon assets/icone.ico --collect-all customtkinter --collect-all selenium interface.py
 ```
 
 O programa é criado em `dist\baixador-cursos-ppr.exe`. O `cookies.json` e o
