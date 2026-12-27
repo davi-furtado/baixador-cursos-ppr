@@ -1,270 +1,289 @@
-# Padre Paulo Ricardo Courses Downloader & Manager
+# Baixador e Gerenciador de Cursos do Padre Paulo Ricardo
 
-This project is a complete toolset to **download, organize, and search** course
-materials from [padrepauloricardo.org](https://padrepauloricardo.org) with a Web
-Scraper and a Database Manager.
+Este projeto é um conjunto completo de ferramentas para **baixar, organizar e
+pesquisar** o material dos cursos de
+[padrepauloricardo.org](https://padrepauloricardo.org), com um coletor (web
+scraper) e um gerenciador de banco de dados.
 
-It consists of the following components:
+Ele é formado pelos seguintes componentes:
 
-1. **Downloader CLI (`main.py`):** Entry point for downloading courses. It uses
-   the scraper class to log in and fetch the content.
-1. **Graphical interface (`interface.py`):** A desktop window (CustomTkinter)
-   to paste course links, choose the folder, follow the progress and stop the
-   download. It can be packaged as a single Windows `.exe`.
-2. **Scraper (`scraper.py`):** The `CourseScraper` class. It automates the
-   download of audio and text summaries using Selenium.
-3. **Database Manager (`database.py`):** Indexes downloaded content into a
-   SQLite database, allowing full-text search across all lessons.
+1. **Baixador de linha de comando (`principal.py`):** ponto de entrada para
+   baixar os cursos. Usa a classe do coletor para entrar no site e buscar o
+   conteúdo.
+2. **Interface gráfica (`interface.py`):** uma janela (CustomTkinter) para colar
+   os links dos cursos, escolher a pasta, acompanhar o progresso e parar o
+   download. Pode ser empacotada como um único `.exe` para Windows.
+3. **Coletor (`coletor.py`):** a classe `ColetorDeCursos`. Automatiza o download
+   dos áudios e dos textos das aulas usando o Selenium.
+4. **Gerenciador de banco de dados (`banco_de_dados.py`):** indexa o conteúdo
+   baixado em um banco SQLite, permitindo a busca textual em todas as aulas.
 
-## Features
+## Funcionalidades
 
-- ✔ Login with an interactive prompt (email and password are never saved to disk)
-- ✔ Session reuse through saved cookies
-- ✔ Automatic profile selection (always picks the first profile)
-- ✔ Download content:
-  + *Single course*
-  + *All platform courses*
-- ✔ Save the lesson text as markdown (`.md`) files, keeping the formatting of the
-  site (bold, italic, quotes, links), with the lesson title and the course
-- ✔ Save the presentation of each course as `0. Apresentação do curso.md` (first
-  file of the folder): course link, presentation text, table of contents with
-  sections and classes, and the list of the files of the course
-- ✔ Standard file names: `N. Title` without leading zeros, hyphens or underscores,
-  for the lesson text and audio (same name, `.md` and `.mp3`) and the PDFs
-- ✔ `--texts-only` mode: downloads only the missing lesson texts of an already
-  downloaded folder
-- ✔ Download class audio files
-- ✔ Download the PDF study materials offered in some classes (saved in
-  `materiais/` inside each course folder, named "N. name.pdf" with N the
-  class number; identical PDFs attached to several
-  classes are kept only once)
-- ✔ Detects courses that were already downloaded and asks before replacing them
-- ✔ Leaves the browser on the courses page when it finishes
-- ✔ Local SQLite Database creation
-- ✔ Full-text search through all transcripts
-- ✔ Rank courses by keyword frequency
+- ✔ Login por perguntas no terminal (e-mail e senha nunca são salvos em disco)
+- ✔ Reaproveitamento da sessão por meio dos cookies salvos
+- ✔ Seleção automática de perfil (sempre escolhe o primeiro)
+- ✔ Download de conteúdo:
+  + *Um único curso*
+  + *Todos os cursos da plataforma*
+- ✔ Salva o texto da aula em markdown (`.md`), mantendo a formatação do site
+  (negrito, itálico, citações, links), com o título da aula e o curso
+- ✔ Salva a apresentação de cada curso como `0. Apresentação do curso.md`
+  (primeiro arquivo da pasta): link do curso, texto de apresentação, sumário com
+  seções e aulas, e a lista dos arquivos do curso
+- ✔ Nomes de arquivo padronizados: `N. Título`, sem zeros à esquerda, hifens ou
+  sublinhados, para o texto e o áudio da aula (mesmo nome, `.md` e `.mp3`) e
+  para os PDFs
+- ✔ Modo `--apenas-textos`: baixa somente os textos que faltam em uma pasta já
+  baixada
+- ✔ Download dos áudios das aulas
+- ✔ Download dos materiais de estudo em PDF oferecidos em algumas aulas (salvos
+  em `materiais/` dentro de cada pasta de curso, com o nome "N. nome.pdf", em
+  que N é o número da aula; PDFs idênticos anexados a várias aulas são guardados
+  uma única vez)
+- ✔ Detecta cursos já baixados e pergunta antes de substituí-los
+- ✔ Deixa o navegador na página de cursos ao terminar
+- ✔ Criação de um banco SQLite local
+- ✔ Busca textual em todos os textos
+- ✔ Classificação dos cursos pela frequência de um termo
 
-## Requirements
+## Requisitos
 
-### Python libraries
+### Bibliotecas Python
 
 - `selenium`
 - `beautifulsoup4`
+- `markdownify`
 - `questionary`
-- `black` [dev dependency]
+- `customtkinter`
+- `pyinstaller` (para gerar o executável)
+- `black` [dependência de desenvolvimento]
 
-Install with:
+Instale com:
 
 ```bash
 uv sync
 ```
 
-*Note: `database.py` uses only standard Python libraries (sqlite3, argparse,
-pathlib).*
+*Observação: `banco_de_dados.py` usa apenas a biblioteca padrão do Python
+(sqlite3, argparse, pathlib).*
 
-You also need Google Chrome installed, since the scraper drives it through
+Também é preciso ter o Google Chrome instalado, pois o coletor o controla pelo
 Selenium.
 
 ## Login
 
-There is no credentials file. On the first run (or whenever the saved session
-expires), the program asks for your email and password in the terminal. The
-password is hidden while you type.
+Não existe arquivo de credenciais. Na primeira execução (ou sempre que a sessão
+salva expirar), o programa pede o seu e-mail e a sua senha no terminal. A senha
+fica oculta enquanto é digitada.
 
-After a successful login, the session cookies are saved to `cookies.json` and
-reused automatically on the next runs, so you are only prompted again when the
-session expires.
+Depois de um login bem-sucedido, os cookies da sessão são salvos em
+`cookies.json` e reutilizados automaticamente nas próximas execuções, então os
+dados só são pedidos de novo quando a sessão expira.
 
-If the site shows the "Who is watching?" profile screen after login, the first
-profile is selected automatically.
+Se o site mostrar a tela de perfis ("Quem está assistindo?") depois do login, o
+primeiro perfil é selecionado automaticamente.
 
 > [!WARNING]
-> `cookies.json` gives access to your account without a password. Keep it
-> private and never commit it (it should be listed in `.gitignore`).
+> O `cookies.json` dá acesso à sua conta sem senha. Mantenha-o em sigilo e nunca
+> o envie ao repositório (ele deve estar no `.gitignore`).
 
-## Usage: 0. Graphical interface
+## Uso: 0. Interface gráfica
 
 ```bash
 uv run interface.py
 ```
 
-- **Course links:** one per line (`https://padrepauloricardo.org/cursos/...`).
-  Leave it empty to download all courses.
-- **Download:** `Everything` (texts, audio and materials) or `Texts only`
-  (only the missing Markdown texts and the course index, on courses that are
-  already complete).
-- **Existing courses:** `Continue and skip` keeps what you already have and
-  downloads only what is missing; `Replace` deletes the existing course
-  folders and downloads them again (asks for confirmation).
-- **Save to:** the folder of the courses. It is remembered in `settings.json`
-  next to the program.
-- **Stop:** finishes the current step and stops. Courses left unfinished are
-  resumed by the next run with `Continue and skip`.
+- **Links dos cursos:** um por linha (`https://padrepauloricardo.org/cursos/...`).
+  Deixe vazio para baixar todos os cursos.
+- **Baixar:** `Tudo` (textos, áudios e materiais) ou `Apenas textos` (somente os
+  textos em Markdown que faltam e o índice do curso, nos cursos que já estão
+  completos).
+- **Cursos existentes:** `Continuar e pular` mantém o que você já tem e baixa só
+  o que falta; `Substituir` apaga as pastas dos cursos existentes e os baixa
+  novamente (pede confirmação).
+- **Salvar em:** a pasta dos cursos. Ela é lembrada em `configuracoes.json`, ao
+  lado do programa.
+- **Parar:** termina a etapa atual e para. Os cursos inacabados são retomados na
+  próxima execução com `Continuar e pular`.
 
-If there is no valid `cookies.json` next to the program, a window asks for your
-e-mail and password (used only to sign in, never saved). Chrome must be
-installed.
+Se não houver um `cookies.json` válido ao lado do programa, uma janela pede o
+seu e-mail e a sua senha (usados apenas para entrar, nunca salvos). O Chrome
+precisa estar instalado.
 
-### Packaging the executable
-
-```bash
-uv run pyinstaller --noconsole --onefile --clean --name ppr-courses-downloader --icon assets/icon.ico --collect-all customtkinter --collect-all selenium interface.py
-```
-
-The program is created at `dist\ppr-courses-downloader.exe`. `cookies.json` and
-`settings.json` are kept in the same folder as the `.exe`.
-
-## Usage: 1. Downloading Content
-
-Use `main.py` to download the courses to your local drive (default folder is
-`downloads/`).
-
-### Download ALL courses
+### Gerando o executável
 
 ```bash
-uv run main.py --all-courses
+uv run pyinstaller --noconsole --onefile --clean --name baixador-cursos-ppr --icon recursos/icone.ico --collect-all customtkinter --collect-all selenium interface.py
 ```
 
-### Download only the lesson texts
+O programa é criado em `dist\baixador-cursos-ppr.exe`. O `cookies.json` e o
+`configuracoes.json` ficam na mesma pasta do `.exe`.
+
+## Uso: 1. Baixando o conteúdo
+
+Use o `principal.py` para baixar os cursos no seu computador (a pasta padrão é
+`baixados/`).
+
+### Baixar TODOS os cursos
 
 ```bash
-uv run main.py --texts-only
+uv run principal.py --todos-os-cursos
 ```
 
-Goes through every course and saves, as markdown, the text of the lessons that
-do not have a `.md` file yet. Audio, PDFs and the already downloaded files are
-left untouched.
-
-### Download a SINGLE course
+### Baixar apenas os textos das aulas
 
 ```bash
-uv run main.py --course https://padrepauloricardo.org/cursos/course-link-here
+uv run principal.py --apenas-textos
 ```
 
-If the course was already downloaded (or only partially), the program tells you
-and asks whether you want to replace it. Answering "no" keeps the existing
-files.
+Percorre todos os cursos e salva, em markdown, o texto das aulas que ainda não
+têm um arquivo `.md`. Áudios, PDFs e arquivos já baixados não são alterados.
 
-### Courses that already exist
+### Baixar UM curso
 
-When you use `--all-courses` and some courses are already in `downloads/`, you
-choose what to do with them:
+```bash
+uv run principal.py --curso https://padrepauloricardo.org/cursos/link-do-curso
+```
 
-- **Finish downloading:** skips the completed courses and downloads only the
-  missing or incomplete ones.
-- **Download everything and replace:** replaces all existing courses.
-- **Ask for each existing course:** asks individually whether to replace each
-  one.
+Se o curso já foi baixado (ou só em parte), o programa avisa e pergunta se você
+quer substituí-lo. Responder "não" mantém os arquivos existentes.
 
-> ⚠ Replacing a course **deletes its folder** and downloads it again.
+### Cursos que já existem
 
-A course is considered *complete* when its folder contains a `.complete` file,
-created at the end of the download. Folders without it (an interrupted
-download, or courses downloaded with an older version) are treated as
-*incomplete*.
+Quando você usa `--todos-os-cursos` e alguns cursos já estão em `baixados/`, você
+escolhe o que fazer com eles:
 
-The PDF materials have their own `.materials` marker. When finishing a course
-that has no such marker (downloaded by an older version, or interrupted), the
-program also revisits the classes whose text already exists, only to fetch
-their PDFs.
+- **Terminar de baixar:** pula os cursos completos e baixa só os que faltam ou
+  estão incompletos.
+- **Baixar tudo e substituir:** substitui todos os cursos existentes.
+- **Perguntar para cada curso existente:** pergunta, um a um, se deve
+  substituir.
 
-When the download ends, the browser stays open on the courses page.
+> ⚠ Substituir um curso **apaga a pasta dele** e o baixa novamente.
+
+Um curso é considerado *completo* quando a pasta dele tem um arquivo
+`.completo`, criado ao final do download. Pastas sem esse arquivo (um download
+interrompido, ou cursos baixados com uma versão antiga) são tratadas como
+*incompletas*.
+
+Os materiais em PDF têm o próprio marcador, `.materiais`. Ao terminar um curso
+sem esse marcador (baixado por uma versão antiga, ou interrompido), o programa
+também revisita as aulas cujo texto já existe, apenas para buscar os PDFs.
+
+Quando o download termina, o navegador fica aberto na página de cursos.
 
 ---
 
-## Usage: 2. Database & Search
+## Uso: 2. Banco de dados e busca
 
-Once you have downloaded the courses, use `database.py` to index the content
-and perform searches.
+Depois de baixar os cursos, use o `banco_de_dados.py` para indexar o conteúdo e
+fazer buscas.
 
-### Step 1: Import downloaded courses
+### Passo 1: importar os cursos baixados
 
-Scan the download directory and index all text and audio metadata into
-`courses.db`.
+Varre a pasta de downloads e indexa os textos e os dados dos áudios em
+`cursos.db`.
 
 ```bash
-# Assuming 'downloads' is your output folder
-uv run database.py import downloads
+# Supondo que 'baixados' é a sua pasta de cursos
+uv run banco_de_dados.py importar baixados
 ```
 
-### Step 2: Search for keywords
+### Passo 2: buscar um termo
 
-Search for a specific word or phrase across **all** downloaded lessons.
+Busca uma palavra ou expressão em **todas** as aulas baixadas.
 
 ```bash
-uv run database.py search "virtude"
+uv run banco_de_dados.py buscar "virtude"
 ```
 
-*Output lists the matching lessons with their course, title, word count and
-number of matches.*
+*A saída lista as aulas encontradas com o curso, o título, o número de palavras
+e o número de ocorrências.*
 
-To limit the search to a single course, pass its ID (see `list`):
+Para limitar a busca a um único curso, informe o ID dele (veja `listar`):
 
 ```bash
-uv run database.py search "virtude" --course 3
+uv run banco_de_dados.py buscar "virtude" --curso 3
 ```
 
-### Search and rank courses
+### Buscar e classificar cursos
 
-Find which courses discuss a topic the most (ranked by frequency).
+Descubra quais cursos mais tratam de um assunto (ordenados pela frequência).
 
 ```bash
-uv run database.py search "tomismo" --courses
+uv run banco_de_dados.py buscar "tomismo" --cursos
 ```
 
-### List all indexed courses
+### Listar os cursos indexados
 
 ```bash
-uv run database.py list
+uv run banco_de_dados.py listar
 ```
 
-### Show the lessons of a course
+### Mostrar as aulas de um curso
 
 ```bash
-uv run database.py show 3
+uv run banco_de_dados.py mostrar 3
 ```
 
-### View Database Statistics
+### Ver as estatísticas do banco
 
-See total words, lessons, and top courses.
+Total de palavras, de aulas e os maiores cursos.
 
 ```bash
-uv run database.py stats
+uv run banco_de_dados.py estatisticas
 ```
 
 ---
 
-## Logging
+## Registro (log)
 
-All download operations, timestamps, warnings, and errors are stored in:
-`downloads/log.txt`. The script prints logs to console when `DEBUG_MODE` is
-enabled.
+Todas as operações de download, com horários, avisos e erros, são guardadas em
+`baixados/registro.txt`. O script também imprime o registro no console quando o
+`MODO_DEPURACAO` está ativo.
 
-## How It Works
+## Como funciona
 
-1. **Scraper (`main.py` + `scraper.py`)**:
-   + Logs in (using saved cookies when possible), selects the first profile,
-     and retrieves course URLs.
-   + Iterates through lessons, downloading `.mp3` files and extracting text to
-     `.md` files.
-   + Saves files in one folder per course, named after the course URL (e.g.,
-     `downloads/course-link-here/1. Lesson Title.md`).
-   + Creates a `.complete` file in the course folder when the course finishes.
+1. **Coletor (`principal.py` + `coletor.py`)**:
+   + Entra no site (usando os cookies salvos quando possível), seleciona o
+     primeiro perfil e obtém as URLs dos cursos.
+   + Percorre as aulas, baixando os arquivos `.mp3` e extraindo o texto para
+     arquivos `.md`.
+   + Salva os arquivos em uma pasta por curso, com o nome tirado da URL do curso
+     (ex.: `baixados/link-do-curso/1. Título da aula.md`).
+   + Cria um arquivo `.completo` na pasta do curso quando ele termina.
 
-2. **Database Manager (`database.py`)**:
-   + **Import**: Reads each course folder inside the chosen directory.
-   + **Indexing**: Reads `.md` files and stores content in a SQLite Virtual
-     Table (FTS5) for fast searching.
-   + **Querying**: Allows you to find exactly which lessons a specific topic
-     was mentioned in (based on the text summary).
+2. **Gerenciador de banco de dados (`banco_de_dados.py`)**:
+   + **Importação:** lê cada pasta de curso dentro da pasta escolhida.
+   + **Indexação:** lê os arquivos `.md` e guarda o conteúdo em uma tabela
+     virtual do SQLite (FTS5) para buscas rápidas.
+   + **Consulta:** permite descobrir exatamente em quais aulas um assunto foi
+     mencionado (com base no texto da aula).
 
-## Disclaimer
+## Vindo de uma versão anterior (em inglês)
 
-This tool is for **personal use only**.
-Only download content you already have rights to access.
-Respect platform Terms of Service and copyright.
+| Antes | Agora |
+| --- | --- |
+| `main.py --all-courses` | `principal.py --todos-os-cursos` |
+| `main.py --texts-only` | `principal.py --apenas-textos` |
+| `main.py --course LINK` | `principal.py --curso LINK` |
+| `database.py import/list/show/search/stats` | `banco_de_dados.py importar/listar/mostrar/buscar/estatisticas` |
 
-## LICENSE
+- A pasta `downloads/`, a pasta escolhida na interface (`settings.json`) e o
+  `cookies.json` continuam sendo reconhecidos.
+- Os marcadores `.complete` e `.materials` são renomeados automaticamente para
+  `.completo` e `.materiais`.
+- O banco agora é o `cursos.db`, com tabelas em português. O antigo `courses.db`
+  não é lido: rode o comando `importar` novamente.
 
-This project is under the *MIT* license.
-For more informations, view [this file](LICENSE).
+## Aviso
+
+Esta ferramenta é apenas para **uso pessoal**.
+Baixe somente conteúdo que você já tem o direito de acessar.
+Respeite os Termos de Serviço da plataforma e os direitos autorais.
+
+## Licença
+
+Este projeto está sob a licença *MIT*.
+Para mais informações, veja [este arquivo](LICENSE).

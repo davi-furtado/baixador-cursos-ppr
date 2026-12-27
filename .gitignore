@@ -1,10 +1,18 @@
+# Ambiente e ferramentas
 .venv/
 .vscode/
 __pycache__/
-cookies.json
-courses.db
-downloads/
 build/
 dist/
 *.spec
+
+# Dados do programa
+cookies.json
+cursos.db
+baixados/
+configuracoes.json
+
+# Nomes usados por versões anteriores
+courses.db
+downloads/
 settings.json
