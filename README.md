@@ -1,4 +1,19 @@
-# Baixador e Gerenciador de Cursos do Padre Paulo Ricardo
+<div align="center">
+
+# Baixador de Cursos PPR
+
+_Baixe, organize e pesquise o material dos cursos do Padre Paulo Ricardo._
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)](LICENSE)
+
+🇧🇷 Português | [🇺🇸 English](en.md)
+
+</div>
+
+## Sobre
 
 Este projeto é um conjunto completo de ferramentas para **baixar, organizar e
 pesquisar** o material dos cursos de
@@ -18,38 +33,44 @@ Ele é formado pelos seguintes componentes:
 4. **Gerenciador de banco de dados (`database.py`):** indexa o conteúdo
    baixado em um banco SQLite, permitindo a busca textual em todas as aulas.
 
+É um fork do [ppr-courses-downloader](https://github.com/Vitor-Padovani/ppr-courses-downloader), de [Vitor Azevedo Padovani](https://github.com/Vitor-Padovani).
+
+![Janela do programa, com os links dos cursos, as opções e o botão de iniciar os downloads](docs/capa.webp)
+
 ## Funcionalidades
 
-- ✔ Login por perguntas no terminal (e-mail e senha nunca são salvos em disco)
-- ✔ Reaproveitamento da sessão por meio dos cookies salvos
-- ✔ Seleção automática de perfil (sempre escolhe o primeiro)
-- ✔ Download de conteúdo:
+- Login por perguntas no terminal (e-mail e senha nunca são salvos em disco)
+- Reaproveitamento da sessão por meio dos cookies salvos
+- Seleção automática de perfil (sempre escolhe o primeiro)
+- Download de conteúdo:
   + *Um único curso*
   + *Todos os cursos da plataforma*
-- ✔ Salva o texto da aula em markdown (`.md`), mantendo a formatação do site
+- Salva o texto da aula em markdown (`.md`), mantendo a formatação do site
   (negrito, itálico, citações, links), com o título da aula e o curso
-- ✔ Salva a apresentação de cada curso como `0. Apresentação do curso.md`
+- Salva a apresentação de cada curso como `0. Apresentação do curso.md`
   (primeiro arquivo da pasta): link do curso, texto de apresentação, sumário com
   seções e aulas, e a lista dos arquivos do curso
-- ✔ Nomes de arquivo padronizados: `N. Título`, sem zeros à esquerda, hifens ou
+- Nomes de arquivo padronizados: `N. Título`, sem zeros à esquerda, hifens ou
   sublinhados, para o texto e o áudio da aula (mesmo nome, `.md` e `.mp3`) e
   para os PDFs
-- ✔ Modo `--apenas-textos`: baixa somente os textos que faltam em uma pasta já
+- Modo `--apenas-textos`: baixa somente os textos que faltam em uma pasta já
   baixada
-- ✔ Download dos áudios das aulas
-- ✔ Download dos materiais de estudo em PDF oferecidos em algumas aulas (salvos
+- Download dos áudios das aulas
+- Download dos materiais de estudo em PDF oferecidos em algumas aulas (salvos
   em `materiais/` dentro de cada pasta de curso, com o nome "N. nome.pdf", em
   que N é o número da aula; PDFs idênticos anexados a várias aulas são guardados
   uma única vez)
-- ✔ Detecta cursos já baixados e pergunta antes de substituí-los
-- ✔ Deixa o navegador na página de cursos ao terminar
-- ✔ Criação de um banco SQLite local
-- ✔ Busca textual em todos os textos
-- ✔ Classificação dos cursos pela frequência de um termo
+- Detecta cursos já baixados e pergunta antes de substituí-los
+- Deixa o navegador na página de cursos ao terminar
+- Criação de um banco SQLite local
+- Busca textual em todos os textos
+- Classificação dos cursos pela frequência de um termo
 
-## Requisitos
+## Instalação
 
-### Bibliotecas Python
+### Requisitos
+
+#### Bibliotecas Python
 
 - `selenium`
 - `beautifulsoup4`
@@ -59,19 +80,23 @@ Ele é formado pelos seguintes componentes:
 - `pyinstaller` (para gerar o executável)
 - `black` [dependência de desenvolvimento]
 
-Instale com:
-
-```bash
-uv sync
-```
-
 *Observação: `database.py` usa apenas a biblioteca padrão do Python
 (sqlite3, argparse, pathlib).*
 
 Também é preciso ter o Google Chrome instalado, pois o coletor o controla pelo
 Selenium.
 
-## Login
+### Passo a passo
+
+```bash
+git clone https://github.com/davi-furtado/baixador-cursos-ppr.git
+cd baixador-cursos-ppr
+uv sync
+```
+
+## Como usar
+
+### Login
 
 Não existe arquivo de credenciais. Na primeira execução (ou sempre que a sessão
 salva expirar), o programa pede o seu e-mail e a sua senha no terminal. A senha
@@ -88,7 +113,7 @@ primeiro perfil é selecionado automaticamente.
 > O `cookies.json` dá acesso à sua conta sem senha. Mantenha-o em sigilo e nunca
 > o envie ao repositório (ele deve estar no `.gitignore`).
 
-## Uso: 0. Interface gráfica
+### Interface gráfica
 
 ```bash
 uv run interface.py
@@ -111,7 +136,7 @@ Se não houver um `cookies.json` válido ao lado do programa, uma janela pede o
 seu e-mail e a sua senha (usados apenas para entrar, nunca salvos). O Chrome
 precisa estar instalado.
 
-### Gerando o executável
+#### Gerando o executável
 
 ```bash
 uv run pyinstaller --noconsole --onefile --clean --name baixador-cursos-ppr --icon assets/icon.ico --collect-all customtkinter --collect-all selenium interface.py
@@ -120,18 +145,18 @@ uv run pyinstaller --noconsole --onefile --clean --name baixador-cursos-ppr --ic
 O programa é criado em `dist\baixador-cursos-ppr.exe`. O `cookies.json` e o
 `configuracoes.json` ficam na mesma pasta do `.exe`.
 
-## Uso: 1. Baixando o conteúdo
+### Baixando pelo terminal
 
 Use o `main.py` para baixar os cursos no seu computador (a pasta padrão é
 `baixados/`).
 
-### Baixar TODOS os cursos
+#### Baixar TODOS os cursos
 
 ```bash
 uv run main.py --todos-os-cursos
 ```
 
-### Baixar apenas os textos das aulas
+#### Baixar apenas os textos das aulas
 
 ```bash
 uv run main.py --apenas-textos
@@ -140,7 +165,7 @@ uv run main.py --apenas-textos
 Percorre todos os cursos e salva, em markdown, o texto das aulas que ainda não
 têm um arquivo `.md`. Áudios, PDFs e arquivos já baixados não são alterados.
 
-### Baixar UM curso
+#### Baixar UM curso
 
 ```bash
 uv run main.py --curso https://padrepauloricardo.org/cursos/link-do-curso
@@ -149,7 +174,7 @@ uv run main.py --curso https://padrepauloricardo.org/cursos/link-do-curso
 Se o curso já foi baixado (ou só em parte), o programa avisa e pergunta se você
 quer substituí-lo. Responder "não" mantém os arquivos existentes.
 
-### Cursos que já existem
+#### Cursos que já existem
 
 Quando você usa `--todos-os-cursos` e alguns cursos já estão em `baixados/`, você
 escolhe o que fazer com eles:
@@ -173,14 +198,12 @@ também revisita as aulas cujo texto já existe, apenas para buscar os PDFs.
 
 Quando o download termina, o navegador fica aberto na página de cursos.
 
----
-
-## Uso: 2. Banco de dados e busca
+### Banco de dados e busca
 
 Depois de baixar os cursos, use o `database.py` para indexar o conteúdo e
 fazer buscas.
 
-### Passo 1: importar os cursos baixados
+#### Passo 1: importar os cursos baixados
 
 Varre a pasta de downloads e indexa os textos e os dados dos áudios em
 `cursos.db`.
@@ -190,7 +213,7 @@ Varre a pasta de downloads e indexa os textos e os dados dos áudios em
 uv run database.py importar baixados
 ```
 
-### Passo 2: buscar um termo
+#### Passo 2: buscar um termo
 
 Busca uma palavra ou expressão em **todas** as aulas baixadas.
 
@@ -207,7 +230,7 @@ Para limitar a busca a um único curso, informe o ID dele (veja `listar`):
 uv run database.py buscar "virtude" --curso 3
 ```
 
-### Buscar e classificar cursos
+#### Buscar e classificar cursos
 
 Descubra quais cursos mais tratam de um assunto (ordenados pela frequência).
 
@@ -215,19 +238,19 @@ Descubra quais cursos mais tratam de um assunto (ordenados pela frequência).
 uv run database.py buscar "tomismo" --cursos
 ```
 
-### Listar os cursos indexados
+#### Listar os cursos indexados
 
 ```bash
 uv run database.py listar
 ```
 
-### Mostrar as aulas de um curso
+#### Mostrar as aulas de um curso
 
 ```bash
 uv run database.py mostrar 3
 ```
 
-### Ver as estatísticas do banco
+#### Ver as estatísticas do banco
 
 Total de palavras, de aulas e os maiores cursos.
 
@@ -235,15 +258,17 @@ Total de palavras, de aulas e os maiores cursos.
 uv run database.py estatisticas
 ```
 
----
+## Aviso
 
-## Registro (log)
+Esta ferramenta é apenas para **uso pessoal**.
+Baixe somente conteúdo que você já tem o direito de acessar.
+Respeite os Termos de Serviço da plataforma e os direitos autorais.
 
-Todas as operações de download, com horários, avisos e erros, são guardadas em
-`baixados/registro.txt`. O script também imprime o registro no console quando o
-`MODO_DEPURACAO` está ativo.
+## Desenvolvimento
 
-## Como funciona
+O código é formatado com o `black`, instalado pelo `uv sync`.
+
+### Como funciona
 
 1. **Coletor (`main.py` + `scraper.py`)**:
    + Entra no site (usando os cookies salvos quando possível), seleciona o
@@ -261,7 +286,17 @@ Todas as operações de download, com horários, avisos e erros, são guardadas 
    + **Consulta:** permite descobrir exatamente em quais aulas um assunto foi
      mencionado (com base no texto da aula).
 
-## Vindo de uma versão anterior (em inglês)
+### Registro (log)
+
+Todas as operações de download, com horários, avisos e erros, são guardadas em
+`baixados/registro.txt`. O script também imprime o registro no console quando o
+`MODO_DEPURACAO` está ativo.
+
+## Histórico de versões
+
+Ainda não há versões publicadas. Todas as mudanças estão no [histórico de commits](https://github.com/davi-furtado/baixador-cursos-ppr/commits/main).
+
+### Vindo de uma versão anterior (em inglês)
 
 | Antes | Agora |
 | --- | --- |
@@ -277,13 +312,21 @@ Todas as operações de download, com horários, avisos e erros, são guardadas 
 - O banco agora é o `cursos.db`, com tabelas em português. O antigo `courses.db`
   não é lido: rode o comando `importar` novamente.
 
-## Aviso
+## Como contribuir
 
-Esta ferramenta é apenas para **uso pessoal**.
-Baixe somente conteúdo que você já tem o direito de acessar.
-Respeite os Termos de Serviço da plataforma e os direitos autorais.
+Encontrou um erro ou tem uma ideia? Abra uma [issue](https://github.com/davi-furtado/baixador-cursos-ppr/issues). Para enviar uma mudança:
+
+1. Faça um [fork](https://github.com/davi-furtado/baixador-cursos-ppr/fork) do repositório.
+2. Crie um branch: `git checkout -b minha-mudanca`.
+3. Faça o commit: `git commit -m "Descreva a mudança"`.
+4. Envie o branch: `git push origin minha-mudanca`.
+5. Abra um pull request.
+
+## Autores
+
+- [Vitor Azevedo Padovani](https://github.com/Vitor-Padovani): autor do projeto original
+- [Davi Reis Furtado](https://github.com/davi-furtado): interface gráfica, download dos PDFs, textos em Markdown e índice de cada curso
 
 ## Licença
 
-Este projeto está sob a licença *MIT*.
-Para mais informações, veja [este arquivo](LICENSE).
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
