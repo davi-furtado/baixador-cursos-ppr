@@ -94,6 +94,17 @@ cd baixador-cursos-ppr
 uv sync
 ```
 
+### Com Docker
+
+Em vez dos passos acima, com o [Docker](https://docs.docker.com/get-started/get-docker/) instalado, rode na pasta do projeto:
+
+```bash
+docker build -t baixador-cursos-ppr .
+docker run --rm -it -v "${PWD}/dados:/dados" baixador-cursos-ppr --todos-os-cursos
+```
+
+Só a versão de terminal roda no Docker, com os mesmos comandos de [Baixando pelo terminal](#baixando-pelo-terminal). Os cursos, os cookies do login e o registro ficam na pasta `dados`.
+
 ## Como usar
 
 ### Login

@@ -53,6 +53,17 @@ cd baixador-cursos-ppr
 uv sync
 ```
 
+### With Docker
+
+Instead of the steps above, with [Docker](https://docs.docker.com/get-started/get-docker/) installed, run this in the project folder:
+
+```bash
+docker build -t baixador-cursos-ppr .
+docker run --rm -it -v "${PWD}/dados:/dados" baixador-cursos-ppr --todos-os-cursos
+```
+
+Only the terminal version runs in Docker, with the same commands as in [Downloading from the terminal](#downloading-from-the-terminal). The courses, the login cookies and the log are kept in the `dados` folder.
+
 ## Usage
 
 ### Login
