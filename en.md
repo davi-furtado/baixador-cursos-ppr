@@ -9,7 +9,7 @@ _Download, organize and search the material from Father Paulo Ricardo's courses.
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 [![License MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 
-🇺🇸 English | [🇧🇷 Português](README.md)
+[🇧🇷 Português](README.md) | 🇺🇸 English
 
 </div>
 
