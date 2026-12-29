@@ -16,3 +16,6 @@ configuracoes.json
 courses.db
 downloads/
 settings.json
+
+# Pasta usada pelo Docker (cursos e cookies)
+dados/
