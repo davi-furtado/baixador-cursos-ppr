@@ -124,6 +124,34 @@ The code is formatted with `black`, installed by `uv sync`.
 - The database manager reads the `.md` files and stores them in a SQLite virtual table (FTS5) for fast searches.
 - Every download operation is logged in `baixados/registro.txt`.
 
+### Structure
+
+Generated with [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n`); the comments were added by hand:
+
+```text
+baixador-cursos-ppr/
+├── assets/
+│   ├── icon.ico
+│   ├── logo.png
+│   └── logo.svg
+├── docs/
+│   └── capa.webp
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── .python-version
+├── database.py   # database and search
+├── Dockerfile    # Docker image
+├── en.md
+├── interface.py  # graphical interface
+├── LICENSE
+├── main.py       # download from the terminal
+├── pyproject.toml
+├── README.md     # this README in Portuguese
+├── scraper.py    # scraper: signs in to the website and downloads the lessons
+└── uv.lock
+```
+
 ## Release history
 
 There are no published releases yet. Every change is in the [commit history](https://github.com/davi-furtado/baixador-cursos-ppr/commits/main).

@@ -303,6 +303,34 @@ Todas as operações de download, com horários, avisos e erros, são guardadas 
 `baixados/registro.txt`. O script também imprime o registro no console quando o
 `MODO_DEPURACAO` está ativo.
 
+### Estrutura
+
+Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n`); os comentários foram acrescentados à mão:
+
+```text
+baixador-cursos-ppr/
+├── assets/
+│   ├── icon.ico
+│   ├── logo.png
+│   └── logo.svg
+├── docs/
+│   └── capa.webp
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── .python-version
+├── database.py   # banco de dados e busca
+├── Dockerfile    # imagem Docker
+├── en.md         # este README em inglês
+├── interface.py  # interface gráfica
+├── LICENSE
+├── main.py       # download pelo terminal
+├── pyproject.toml
+├── README.md
+├── scraper.py    # coletor: entra no site e baixa as aulas
+└── uv.lock
+```
+
 ## Histórico de versões
 
 Ainda não há versões publicadas. Todas as mudanças estão no [histórico de commits](https://github.com/davi-furtado/baixador-cursos-ppr/commits/main).
