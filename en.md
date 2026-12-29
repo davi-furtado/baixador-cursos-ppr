@@ -138,6 +138,7 @@ baixador-cursos-ppr/
 │   └── capa.webp
 ├── .dockerignore
 ├── .editorconfig
+├── .gitattributes
 ├── .gitignore
 ├── .python-version
 ├── database.py   # database and search
