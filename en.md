@@ -4,10 +4,9 @@
 
 _Download, organize and search the material from Father Paulo Ricardo's courses._
 
-<img src="docs/icons/python.svg" width="48" height="48" alt="Python" title="Python" />
-<img src="docs/icons/selenium.svg" width="48" height="48" alt="Selenium" title="Selenium" />
-<img src="docs/icons/sqlite.svg" width="48" height="48" alt="SQLite" title="SQLite" />
-
+![Python](docs/icons/python.svg)
+![Selenium](docs/icons/selenium.svg)
+![SQLite](docs/icons/sqlite.svg)
 [![License MIT](docs/icons/license-mit.svg)](LICENSE)
 
 [🇧🇷 Português](README.md) | 🇺🇸 English
