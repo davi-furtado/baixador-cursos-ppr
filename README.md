@@ -4,10 +4,11 @@
 
 _Baixe, organize e pesquise o material dos cursos do Padre Paulo Ricardo._
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)](LICENSE)
+<img src="docs/icons/python.svg" width="48" height="48" alt="Python" title="Python" />
+<img src="docs/icons/selenium.svg" width="48" height="48" alt="Selenium" title="Selenium" />
+<img src="docs/icons/sqlite.svg" width="48" height="48" alt="SQLite" title="SQLite" />
+
+[![Licença MIT](docs/icons/licenca-mit.svg)](LICENSE)
 
 🇧🇷 Português | [🇺🇸 English](en.md)
 
@@ -305,7 +306,7 @@ Todas as operações de download, com horários, avisos e erros, são guardadas 
 
 ### Estrutura
 
-Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n`); os comentários foram acrescentados à mão:
+Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i "docs/icons/*"`); os comentários foram acrescentados à mão:
 
 ```text
 baixador-cursos-ppr/
@@ -314,6 +315,7 @@ baixador-cursos-ppr/
 │   ├── logo.png
 │   └── logo.svg
 ├── docs/
+│   ├── icons/    # imagens deste README e os links delas
 │   └── capa.webp
 ├── .dockerignore
 ├── .editorconfig
