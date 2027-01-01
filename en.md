@@ -4,10 +4,11 @@
 
 _Download, organize and search the material from Father Paulo Ricardo's courses._
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-[![License MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
+<img src="docs/icons/python.svg" width="48" height="48" alt="Python" title="Python" />
+<img src="docs/icons/selenium.svg" width="48" height="48" alt="Selenium" title="Selenium" />
+<img src="docs/icons/sqlite.svg" width="48" height="48" alt="SQLite" title="SQLite" />
+
+[![License MIT](docs/icons/license-mit.svg)](LICENSE)
 
 [🇧🇷 Português](README.md) | 🇺🇸 English
 
@@ -126,7 +127,7 @@ The code is formatted with `black`, installed by `uv sync`.
 
 ### Structure
 
-Generated with [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n`); the comments were added by hand:
+Generated with [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i "docs/icons/*"`); the comments were added by hand:
 
 ```text
 baixador-cursos-ppr/
@@ -135,6 +136,7 @@ baixador-cursos-ppr/
 │   ├── logo.png
 │   └── logo.svg
 ├── docs/
+│   ├── icons/    # images of this README and their links
 │   └── capa.webp
 ├── .dockerignore
 ├── .editorconfig
